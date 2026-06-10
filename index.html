@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="会务接待申请、标准说明、任务分工、反馈沉淀与数据看板。" />
+  <title>会务接待管理中心</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">会</div>
+        <div>
+          <h1>会务接待管理中心</h1>
+          <p>接待标准 · 信息提报 · 任务分工 · 反馈沉淀 · 数据看板</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="compact-label" for="roleSelect">当前角色</label>
+        <select id="roleSelect" class="soft-select" aria-label="当前角色">
+          <option value="applicant">申请人</option>
+          <option value="specialist">会务专员</option>
+          <option value="manager">管理者</option>
+        </select>
+        <button class="ghost-btn" id="openProfileBtn" type="button">维护申请人信息</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="系统界面板块">
+      <button class="tab active" data-tab="standards" type="button">1 会务接待标准说明</button>
+      <button class="tab" data-tab="submission" type="button">2 会务信息提报</button>
+      <button class="tab" data-tab="scenarios" type="button">3 接待场景</button>
+      <button class="tab" data-tab="feedback" type="button">4 会务接待反馈</button>
+      <button class="tab" data-tab="dashboard" type="button">5 接待数据看板</button>
+    </nav>
+
+    <main>
+      <section id="standards" class="view active-view">
+        <div class="hero-panel">
+          <div>
+            <span class="eyebrow">标准说明</span>
+            <h2>让每一次接待有标准、有记录、有复盘</h2>
+            <p>本页面将接待定义、等级分级、资源配置、费用标准与合规提醒统一展示，申请人提报时可先按接待对象、目的、重要程度和陪同层级选择 S / A / B 等级，会务专员据此开展分工与保障。</p>
+          </div>
+          <div class="hero-card">
+            <strong>接待定义</strong>
+            <p>因公司对外形象展示、客户来访、合作洽谈、政府/园区单位沟通、重要会议、参观交流等产生的来访接待服务。</p>
+          </div>
+        </div>
+
+        <div class="grid two-columns">
+          <article class="card">
+            <h3>接待定位</h3>
+            <p>行政接待是公司对外形象展示、客户体验承接和内部协同保障的重要窗口。通过统一的分级标准和服务规范，推动接待工作从“临时响应、经验执行”向“标准化、流程化、体系化”转变。</p>
+          </article>
+          <article class="card">
+            <h3>使用说明</h3>
+            <p>各部门发起接待需求时，应根据来访对象、来访目的、重要程度、陪同层级及资源需求，参考下方标准初步判断接待等级，并向行政部提交完整接待信息。行政部可根据实际情况调整接待等级和资源配置。</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="section-title-row">
+            <div>
+              <h3>接待等级与资源配置标准</h3>
+              <p>以下为页面内置标准，可在 <code>app.js</code> 的 <code>RECEPTION_STANDARDS</code> 中按公司制度继续维护。</p>
+            </div>
+            <button class="outline-btn" type="button" id="printStandardsBtn">打印标准</button>
+          </div>
+          <div class="standard-table-wrap">
+            <table class="standard-table">
+              <thead>
+                <tr>
+                  <th>等级</th>
+                  <th>接待准则</th>
+                  <th>典型范围</th>
+                  <th>参观</th>
+                  <th>交通</th>
+                  <th>住宿</th>
+                  <th>会务</th>
+                  <th>用餐</th>
+                  <th>礼品</th>
+                  <th>增值体验</th>
+                </tr>
+              </thead>
+              <tbody id="standardsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="notice-grid">
+          <div class="notice-card warning">
+            <h3>合规红线</h3>
+            <p>涉及政府、国企、医院、高校、招投标、采购供应商等敏感对象时，原则上不送礼或仅提供低值品牌物料；严禁现金、购物卡、消费券及可能影响商业判断的安排。</p>
+          </div>
+          <div class="notice-card success">
+            <h3>保密提醒</h3>
+            <p>涉及研发、制造、样机、客户项目、敏感会议内容时，应提前确认参观路线、拍摄权限、资料展示范围和会议室清场要求。</p>
+          </div>
+          <div class="notice-card info">
+            <h3>资源提醒</h3>
+            <p>会议室请提前预订，并建议多预约 20 分钟供行政部布置会场。例如 10:00 开始，建议从 9:40 预约。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="submission" class="view">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">会务信息提报</span>
+            <h2>提交接待申请并生成会务任务分工</h2>
+            <p>申请编号、申请时间和申请人信息由系统带出；会务需求提交后会生成任务清单，便于会务专员导出后分工。</p>
+          </div>
+          <div class="head-actions">
+            <button class="outline-btn" id="newApplicationBtn" type="button">新建申请</button>
+            <button class="primary-btn" form="meetingForm" type="submit">保存申请</button>
+          </div>
+        </div>
+
+        <div class="static-hint">
+          <strong>静态部署提示：</strong>当前版本适配 GitHub Pages，数据保存在浏览器本地，可通过 JSON / CSV 导入导出进行共享沉淀。若需要多人实时共用同一数据库，可在后续对接 MK、钉钉、企业接口或 Supabase/Firebase 等后端服务。
+        </div>
+
+        <form id="meetingForm" class="form-grid" autocomplete="on">
+          <input type="hidden" id="editingId" value="" />
+
+          <fieldset class="form-card full-span">
+            <legend>一、申请人信息</legend>
+            <div class="field-grid four-columns">
+              <label>申请编号
+                <input id="applicationNo" name="applicationNo" type="text" readonly />
+              </label>
+              <label>申请时间
+                <input id="applicationTime" name="applicationTime" type="text" readonly />
+              </label>
+              <label>申请人姓名
+                <input id="applicantName" name="applicantName" type="text" readonly />
+              </label>
+              <label>申请人部门
+                <input id="applicantDepartment" name="applicantDepartment" type="text" readonly />
+              </label>
+              <label>申请人工号
+                <input id="applicantEmployeeId" name="applicantEmployeeId" type="text" readonly />
+              </label>
+              <label>申请人岗位
+                <input id="applicantPosition" name="applicantPosition" type="text" readonly />
+              </label>
+              <label>申请人手机
+                <input id="applicantPhone" name="applicantPhone" type="tel" readonly />
+              </label>
+              <label>申请人邮箱
+                <input id="applicantEmail" name="applicantEmail" type="email" readonly />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card full-span">
+            <legend>二、会务需求</legend>
+            <div class="field-grid two-columns">
+              <label class="required">会议主题
+                <input id="topic" name="topic" type="text" placeholder="例如：某客户来访交流 / 年度经营分析会" required />
+              </label>
+              <label>来访单位名称
+                <input id="visitorCompany" name="visitorCompany" type="text" placeholder="请输入来访单位" />
+              </label>
+              <label class="full-field required">来访嘉宾简介
+                <textarea id="visitorProfile" name="visitorProfile" rows="3" placeholder="请说明来访嘉宾职务、层级、来访背景、关注事项等" required></textarea>
+              </label>
+              <label class="required">我方接待主要领导
+                <input id="hostLeader" name="hostLeader" type="text" placeholder="例如：CEO / 副总裁 / 部门负责人" required />
+              </label>
+              <label>需求部门对接人
+                <input id="businessOwner" name="businessOwner" type="text" placeholder="业务侧对接人" />
+              </label>
+              <label class="required">我方参会人数
+                <input id="ourCount" name="ourCount" type="number" min="0" step="1" required />
+              </label>
+              <label class="required">对方参会人数
+                <input id="visitorCount" name="visitorCount" type="number" min="0" step="1" required />
+              </label>
+              <label class="required">接待开始时间
+                <input id="startTime" name="startTime" type="datetime-local" required />
+              </label>
+              <label class="required">接待结束时间
+                <input id="endTime" name="endTime" type="datetime-local" required />
+              </label>
+              <label class="required">接待职场
+                <select id="workplace" name="workplace" required>
+                  <option value="">请选择</option>
+                  <option>公司总部</option>
+                  <option>研发中心</option>
+                  <option>制造中心</option>
+                  <option>呼叫中心</option>
+                  <option>展厅/体验中心</option>
+                  <option>其他</option>
+                </select>
+              </label>
+              <label class="required">接待场景
+                <select id="scene" name="scene" required>
+                  <option value="">请选择</option>
+                </select>
+              </label>
+              <label class="required">接待类型
+                <select id="receptionType" name="receptionType" required>
+                  <option value="S">S 高规格保障</option>
+                  <option value="A" selected>A 标准商务接待</option>
+                  <option value="B">B 高效轻量接待</option>
+                </select>
+              </label>
+              <label>现场行政处理人
+                <input id="adminOwner" name="adminOwner" type="text" placeholder="会务专员 / 行政接口人" />
+              </label>
+            </div>
+            <div class="level-helper" id="levelHelper" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="form-card full-span">
+            <legend>三、会务服务项</legend>
+            <div class="field-grid two-columns">
+              <label>邀请函 Figma 链接
+                <input id="invitationLink" name="invitationLink" type="url" value="https://www.figma.com/design/CNLum4MNK70iazaiXRepjN/Untitled?node-id=0-1&p=f&t=0f4KR0H97dFs6x7F-0" />
+              </label>
+              <label>接待会议室
+                <input id="meetingRoom" name="meetingRoom" type="text" placeholder="会议室名称 / 钉钉预订编号" />
+              </label>
+              <label class="check-line full-field">
+                <input id="roomBooked" name="roomBooked" type="checkbox" />
+                已在钉钉会议室预订系统中预订，并额外预留 20 分钟给行政部布置会议室
+              </label>
+              <label class="full-field">欢迎屏内容
+                <textarea id="welcomeScreen" name="welcomeScreen" rows="3" placeholder="例如：热烈欢迎 XX 公司莅临交流。可填写文字、尺寸、素材链接和展示位置。"></textarea>
+              </label>
+            </div>
+
+            <div class="subsection-card">
+              <div class="subsection-title">
+                <h4>茶歇需求</h4>
+                <span>勾选项目后填写份数 / 数量 / 备注</span>
+              </div>
+              <div class="tea-grid">
+                <label class="tea-item"><input type="checkbox" id="teaSingleFruit" /> 单人份水果 <input id="teaSingleFruitQty" type="number" min="0" placeholder="份数" /></label>
+                <label class="tea-item"><input type="checkbox" id="teaDoubleFruit" /> 双人份水果 <input id="teaDoubleFruitQty" type="number" min="0" placeholder="份数" /></label>
+                <label class="tea-item"><input type="checkbox" id="teaFourFruit" /> 4 人份水果 <input id="teaFourFruitQty" type="number" min="0" placeholder="份数" /></label>
+                <label class="tea-item wide"><input type="checkbox" id="teaStarbucks" /> 星巴克咖啡 <input id="teaStarbucksQty" type="number" min="0" placeholder="份数" /><input id="teaStarbucksNote" type="text" placeholder="拿铁/美式，冰/热" /></label>
+                <label class="tea-item"><input type="checkbox" id="teaWater" /> 矿泉水 <input id="teaWaterQty" type="number" min="0" placeholder="数量" /></label>
+              </div>
+            </div>
+
+            <div class="subsection-card">
+              <div class="subsection-title">
+                <h4>用餐、车辆、住宿与礼品</h4>
+                <span>系统会据此生成会务任务</span>
+              </div>
+              <div class="field-grid three-columns compact-grid">
+                <label>用餐标准
+                  <select id="mealStandard" name="mealStandard">
+                    <option value="">不需要 / 待确认</option>
+                    <option value="50">50 元/人/餐</option>
+                    <option value="80">80 元/人/餐</option>
+                    <option value="100">100 元/人/餐</option>
+                    <option value="300">外部用餐 300 元/人以内</option>
+                    <option value="500">外部用餐 500 元/人以内</option>
+                  </select>
+                </label>
+                <label>用餐人数
+                  <input id="mealCount" name="mealCount" type="number" min="0" placeholder="人数" />
+                </label>
+                <label>用餐备注
+                  <input id="mealNote" name="mealNote" type="text" placeholder="餐厅、忌口、发票等" />
+                </label>
+                <label>商务车接送安排
+                  <select id="carArrangement" name="carArrangement">
+                    <option value="否">否</option>
+                    <option value="是">是</option>
+                    <option value="待确认">待确认</option>
+                  </select>
+                </label>
+                <label>外来车牌号
+                  <input id="carPlate" name="carPlate" type="text" placeholder="多个车牌用顿号分隔" />
+                </label>
+                <label>酒店住宿安排
+                  <select id="hotelArrangement" name="hotelArrangement">
+                    <option value="否">否</option>
+                    <option value="是">是</option>
+                    <option value="待确认">待确认</option>
+                  </select>
+                </label>
+                <label>礼品/物料需求
+                  <select id="giftNeed" name="giftNeed">
+                    <option value="否">否</option>
+                    <option value="是">是</option>
+                    <option value="待确认">待确认</option>
+                  </select>
+                </label>
+                <label class="full-field">其他需求
+                  <textarea id="otherNeeds" name="otherNeeds" rows="3" placeholder="例如：拍照、茶歇台布置、参观路线、保密要求、座位牌、胸牌、翻译等"></textarea>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card full-span">
+            <legend>四、任务分工预览</legend>
+            <p class="muted">保存申请后，系统会根据服务项自动生成任务。会务专员可在“申请记录与任务库”中维护负责人、状态和备注。</p>
+            <div id="taskPreview" class="task-preview"></div>
+          </fieldset>
+        </form>
+
+        <section class="card full-span record-library" aria-labelledby="libraryTitle">
+          <div class="section-title-row">
+            <div>
+              <h3 id="libraryTitle">申请记录与任务库</h3>
+              <p>用于查询历史申请、维护任务状态、导出会务汇总或任务分工单。</p>
+            </div>
+            <div class="button-group">
+              <button class="outline-btn" id="exportCsvBtn" type="button">导出申请 CSV</button>
+              <button class="outline-btn" id="exportJsonBtn" type="button">导出备份 JSON</button>
+              <label class="file-button">导入 JSON<input id="importJsonInput" type="file" accept="application/json,.json" /></label>
+            </div>
+          </div>
+          <div class="filters">
+            <input id="recordSearch" type="search" placeholder="搜索主题、单位、编号、负责人" />
+            <select id="recordTypeFilter">
+              <option value="">全部等级</option>
+              <option value="S">S</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+            <select id="recordStatusFilter">
+              <option value="">全部状态</option>
+              <option>待分工</option>
+              <option>处理中</option>
+              <option>已完成</option>
+              <option>已归档</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>申请编号</th>
+                  <th>会议主题</th>
+                  <th>等级</th>
+                  <th>接待时间</th>
+                  <th>来访单位</th>
+                  <th>职场</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="scenarios" class="view">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">接待场景</span>
+            <h2>按场景快速判断接待等级和资源</h2>
+            <p>常见来访场景可作为申请前的判断依据，也可一键套用到会务信息提报表。</p>
+          </div>
+        </div>
+        <div id="scenarioCards" class="scenario-grid"></div>
+      </section>
+
+      <section id="feedback" class="view">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">会务接待反馈</span>
+            <h2>形成接待闭环与复盘沉淀</h2>
+            <p>接待结束后填写反馈，记录实际执行、亮点、问题、改进建议和满意度，用于后续复用。</p>
+          </div>
+        </div>
+        <div class="grid two-columns align-start">
+          <form id="feedbackForm" class="form-card">
+            <fieldset>
+              <legend>反馈填写</legend>
+              <label class="required">关联接待申请
+                <select id="feedbackApplicationId" required></select>
+              </label>
+              <div id="feedbackSummary" class="summary-box"></div>
+              <label>实际接待负责人
+                <input id="feedbackOwner" type="text" placeholder="接待负责人 / 会务专员" />
+              </label>
+              <label>实际费用（元）
+                <input id="actualCost" type="number" min="0" step="0.01" placeholder="可选" />
+              </label>
+              <label>满意度评分
+                <select id="satisfactionScore">
+                  <option value="5">5 分 - 非常满意</option>
+                  <option value="4">4 分 - 满意</option>
+                  <option value="3">3 分 - 一般</option>
+                  <option value="2">2 分 - 待改进</option>
+                  <option value="1">1 分 - 不满意</option>
+                </select>
+              </label>
+              <label>接待亮点
+                <textarea id="feedbackHighlights" rows="3" placeholder="哪些安排值得复用"></textarea>
+              </label>
+              <label>问题记录
+                <textarea id="feedbackIssues" rows="3" placeholder="如会议室、车辆、茶歇、用餐、流程等问题"></textarea>
+              </label>
+              <label>改进建议
+                <textarea id="feedbackImprovements" rows="3" placeholder="后续改进动作"></textarea>
+              </label>
+              <label>资料链接
+                <input id="feedbackFiles" type="url" placeholder="照片、复盘文档、会议纪要链接等" />
+              </label>
+              <div class="button-group end">
+                <button class="primary-btn" type="submit">保存反馈</button>
+              </div>
+            </fieldset>
+          </form>
+          <div class="card">
+            <div class="section-title-row">
+              <div>
+                <h3>反馈记录</h3>
+                <p>按照申请编号聚合显示，便于复盘检索。</p>
+              </div>
+              <button class="outline-btn" id="exportFeedbackCsvBtn" type="button">导出反馈 CSV</button>
+            </div>
+            <div id="feedbackList" class="feedback-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="view">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">接待数据看板</span>
+            <h2>从申请数据中沉淀接待洞察</h2>
+            <p>汇总接待量、等级分布、场景分布、资源需求、满意度和历史记录，便于行政团队复盘和优化标准。</p>
+          </div>
+          <div class="head-actions">
+            <button class="outline-btn" id="seedDemoBtn" type="button">生成示例数据</button>
+            <button class="danger-btn" id="clearDataBtn" type="button">清空本地数据</button>
+          </div>
+        </div>
+        <div class="dashboard-filters">
+          <label>开始日期 <input id="dashboardStart" type="date" /></label>
+          <label>结束日期 <input id="dashboardEnd" type="date" /></label>
+          <button class="outline-btn" id="applyDashboardFilterBtn" type="button">应用筛选</button>
+          <button class="ghost-btn" id="resetDashboardFilterBtn" type="button">重置</button>
+        </div>
+        <div id="kpiCards" class="kpi-grid"></div>
+        <div class="grid two-columns">
+          <div class="card chart-card">
+            <h3>接待等级分布</h3>
+            <canvas id="levelChart" height="240"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>场景分布</h3>
+            <canvas id="sceneChart" height="240"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>月度申请趋势</h3>
+            <canvas id="monthChart" height="240"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>资源需求统计</h3>
+            <canvas id="resourceChart" height="240"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title-row">
+            <div>
+              <h3>历史接待沉淀</h3>
+              <p>按最近接待时间排序，支持从“会务信息提报”导出全部明细。</p>
+            </div>
+          </div>
+          <div id="dashboardRecords" class="dashboard-records"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="profileDialog" class="modal">
+    <form id="profileForm" method="dialog">
+      <div class="modal-head">
+        <h3>维护申请人信息</h3>
+        <button class="icon-btn" value="cancel" aria-label="关闭" type="submit">×</button>
+      </div>
+      <p class="muted">GitHub Pages 静态版无法自动读取公司账号，此处信息会保存在当前浏览器，用于新申请自动带出。</p>
+      <div class="field-grid two-columns">
+        <label>姓名 <input id="profileName" type="text" /></label>
+        <label>部门 <input id="profileDepartment" type="text" /></label>
+        <label>工号 <input id="profileEmployeeId" type="text" /></label>
+        <label>岗位 <input id="profilePosition" type="text" /></label>
+        <label>手机 <input id="profilePhone" type="tel" /></label>
+        <label>邮箱 <input id="profileEmail" type="email" /></label>
+      </div>
+      <div class="button-group end">
+        <button class="ghost-btn" value="cancel" type="submit">取消</button>
+        <button class="primary-btn" id="saveProfileBtn" value="default" type="button">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recordDialog" class="modal wide-modal">
+    <div class="modal-head">
+      <h3>申请详情与任务分工</h3>
+      <button class="icon-btn" id="closeRecordDialogBtn" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="recordDialogContent"></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
